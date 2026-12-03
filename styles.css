@@ -17,6 +17,35 @@
   --gold: #e3b34c;
   --shadow: 0 1px 2px rgba(27, 29, 34, 0.04), 0 8px 24px rgba(27, 29, 34, 0.06);
   --shadow-lg: 0 2px 4px rgba(27, 29, 34, 0.05), 0 18px 40px rgba(27, 29, 34, 0.12);
+  --header-bg: rgba(250, 248, 244, 0.92);
+  --line-strong: #cfc8ba;
+  color-scheme: light;
+}
+
+/* Mode nuit */
+[data-theme="dark"] {
+  --paper: #121418;
+  --paper-alt: #181b21;
+  --ink: #ece9e2;
+  --ink-soft: #a9adb5;
+  --line: #2a2e36;
+  --line-strong: #3b404b;
+  --accent: #8fb8e0;
+  --accent-soft: #1a2635;
+  --night: #0b0c0f;
+  --night-2: #16181e;
+  --night-line: #262a32;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.3), 0 18px 40px rgba(0, 0, 0, 0.45);
+  --header-bg: rgba(18, 20, 24, 0.88);
+  color-scheme: dark;
+}
+[data-theme="dark"] .brand-logo { filter: invert(1); }
+[data-theme="dark"] .section-dark { border-block: 1px solid var(--line); }
+[data-theme="dark"] .contact { background: linear-gradient(180deg, var(--paper), #141c26); }
+[data-theme="dark"] .venture-offer span { color: #f07b5f; }
+body, .site-header, .section-alt, .project, .venture, .filter, .tags li, .btn {
+  transition: background-color .3s ease, color .3s ease, border-color .3s ease;
 }
 
 * { box-sizing: border-box; }
@@ -50,7 +79,7 @@ a:hover { text-decoration-thickness: 2px; }
 /* Header */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(250, 248, 244, 0.92);
+  background: var(--header-bg);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
@@ -70,6 +99,18 @@ a:hover { text-decoration-thickness: 2px; }
 .site-header nav a.is-current::after, .site-header nav a:not(.nav-cta):hover::after { transform: scaleX(1); }
 .site-header.is-scrolled { box-shadow: 0 6px 20px rgba(27, 29, 34, 0.06); }
 .nav-toggle { display: none; }
+.site-header nav { margin-left: auto; }
+.header-tools { display: flex; align-items: center; gap: 10px; }
+.theme-toggle {
+  display: inline-grid; place-items: center; width: 38px; height: 38px; flex: none;
+  border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer;
+  transition: border-color .2s ease, transform .3s ease;
+}
+.theme-toggle:hover { border-color: var(--ink); transform: rotate(15deg); }
+.theme-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.theme-toggle .i-sun { display: none; }
+[data-theme="dark"] .theme-toggle .i-sun { display: block; }
+[data-theme="dark"] .theme-toggle .i-moon { display: none; }
 .site-header nav a.nav-cta { color: var(--paper); background: var(--ink); padding: 7px 14px; border-radius: 999px; }
 .site-header nav a.nav-cta:hover { background: var(--accent); }
 
@@ -282,7 +323,7 @@ a.feature-media:hover img { transform: scale(1.03); }
   display: flex; flex-direction: column; box-shadow: var(--shadow);
   transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
-.project:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: #cfc8ba; }
+.project:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--line-strong); }
 .project:hover img { transform: scale(1.04); }
 .project[hidden] { display: none; }
 .project img { aspect-ratio: 16 / 10; object-fit: cover; width: 100%; border-bottom: 1px solid var(--line); transition: transform .5s ease; }
@@ -357,7 +398,7 @@ a.feature-media:hover img { transform: scale(1.03); }
 @media (max-width: 860px) {
   .nav-toggle {
     display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px;
-    border: 1px solid var(--line); border-radius: 999px; background: transparent; cursor: pointer; margin-left: auto;
+    border: 1px solid var(--line); border-radius: 999px; background: transparent; cursor: pointer;
   }
   .nav-toggle-bar, .nav-toggle-bar::before, .nav-toggle-bar::after {
     display: block; width: 18px; height: 2px; background: var(--ink); border-radius: 2px; position: relative; transition: transform .2s ease, background .2s ease;
