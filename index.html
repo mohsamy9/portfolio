@@ -97,20 +97,29 @@
         </article>
 
         <article class="feature feature-reverse reveal">
-          <div class="feature-media feature-voice" aria-hidden="true">
-            <div class="voice-card">
+          <div class="feature-media feature-voice">
+            <div class="voice-card" data-player>
               <p class="voice-name">Henri Guillemin</p>
               <p class="voice-dates">1903 – 1992 · historien et conférencier</p>
-              <div class="wave">
-                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <div class="wave" aria-hidden="true"><span style="--h:30%"></span><span style="--h:46%"></span><span style="--h:62%"></span><span style="--h:40%"></span><span style="--h:78%"></span><span style="--h:55%"></span><span style="--h:88%"></span><span style="--h:64%"></span><span style="--h:42%"></span><span style="--h:70%"></span><span style="--h:96%"></span><span style="--h:58%"></span><span style="--h:36%"></span><span style="--h:74%"></span><span style="--h:90%"></span><span style="--h:52%"></span><span style="--h:68%"></span><span style="--h:100%"></span><span style="--h:60%"></span><span style="--h:44%"></span><span style="--h:82%"></span><span style="--h:66%"></span><span style="--h:38%"></span><span style="--h:72%"></span><span style="--h:92%"></span><span style="--h:50%"></span><span style="--h:34%"></span><span style="--h:62%"></span><span style="--h:80%"></span><span style="--h:46%"></span><span style="--h:56%"></span><span style="--h:32%"></span></div>
+              <input class="wave-seek" type="range" min="0" max="85" step="0.1" value="0" aria-label="Position dans l'extrait">
+              <div class="voice-player">
+                <button type="button" class="play" aria-label="Écouter l'extrait généré">
+                  <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+                  <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>
+                </button>
+                <div class="voice-meta">
+                  <p class="voice-caption">Extrait généré par le modèle</p>
+                  <p class="voice-time"><span data-current>0:00</span> / <span data-duration>1:25</span></p>
+                </div>
               </div>
-              <p class="voice-caption">texte → voix</p>
+              <audio src="audio/guillemin-tts.mp3" preload="metadata"></audio>
             </div>
           </div>
           <div class="feature-body">
             <p class="feature-kicker">Intelligence artificielle · synthèse vocale</p>
             <h3>Text-to-speech Henri Guillemin</h3>
-            <p class="feature-lede">Un modèle de synthèse vocale qui restitue la voix et la diction d'Henri Guillemin, historien célèbre pour ses conférences filmées, à partir de n'importe quel texte.</p>
+            <p class="feature-lede">Un modèle de synthèse vocale qui restitue la voix et la diction d'Henri Guillemin, historien célèbre pour ses conférences filmées, à partir de n'importe quel texte. Écoutez un extrait généré par le modèle.</p>
             <ul class="feature-points">
               <li><strong>Constitution du corpus&nbsp;:</strong> collecte d'archives audio de ses conférences, découpage, nettoyage et alignement avec les transcriptions.</li>
               <li><strong>Entraînement du modèle&nbsp;:</strong> adaptation d'un modèle de synthèse vocale à une voix unique, au phrasé oratoire très reconnaissable.</li>

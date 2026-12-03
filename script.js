@@ -120,6 +120,53 @@
     });
   }
 
+  /* Lecteur de l'extrait TTS */
+  document.querySelectorAll('[data-player]').forEach(function (card) {
+    var audio = card.querySelector('audio');
+    var btn = card.querySelector('.play');
+    var seek = card.querySelector('.wave-seek');
+    var bars = card.querySelectorAll('.wave span');
+    var cur = card.querySelector('[data-current]');
+    var dur = card.querySelector('[data-duration]');
+    if (!audio || !btn) return;
+    function fmt(t) {
+      t = Math.max(0, Math.floor(t || 0));
+      return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
+    }
+    function paint() {
+      var d = audio.duration || Number(seek.max) || 1;
+      var ratio = audio.currentTime / d;
+      var lit = Math.round(ratio * bars.length);
+      bars.forEach(function (b, i) { b.classList.toggle('is-played', i < lit); });
+      cur.textContent = fmt(audio.currentTime);
+      seek.value = audio.currentTime;
+    }
+    function setPlaying(on) {
+      card.classList.toggle('is-playing', on);
+      btn.setAttribute('aria-label', on ? "Mettre l'extrait en pause" : "Écouter l'extrait généré");
+    }
+    btn.addEventListener('click', function () {
+      if (audio.paused) {
+        document.querySelectorAll('audio').forEach(function (a) { if (a !== audio) a.pause(); });
+        audio.play();
+      } else {
+        audio.pause();
+      }
+    });
+    audio.addEventListener('play', function () { setPlaying(true); });
+    audio.addEventListener('pause', function () { setPlaying(false); });
+    audio.addEventListener('ended', function () { setPlaying(false); audio.currentTime = 0; paint(); });
+    audio.addEventListener('timeupdate', paint);
+    audio.addEventListener('loadedmetadata', function () {
+      seek.max = audio.duration;
+      dur.textContent = fmt(audio.duration);
+    });
+    seek.addEventListener('input', function () {
+      audio.currentTime = Number(seek.value);
+      paint();
+    });
+  });
+
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 })();
