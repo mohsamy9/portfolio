@@ -104,12 +104,12 @@
               <div class="wave" aria-hidden="true"><span style="--h:30%"></span><span style="--h:46%"></span><span style="--h:62%"></span><span style="--h:40%"></span><span style="--h:78%"></span><span style="--h:55%"></span><span style="--h:88%"></span><span style="--h:64%"></span><span style="--h:42%"></span><span style="--h:70%"></span><span style="--h:96%"></span><span style="--h:58%"></span><span style="--h:36%"></span><span style="--h:74%"></span><span style="--h:90%"></span><span style="--h:52%"></span><span style="--h:68%"></span><span style="--h:100%"></span><span style="--h:60%"></span><span style="--h:44%"></span><span style="--h:82%"></span><span style="--h:66%"></span><span style="--h:38%"></span><span style="--h:72%"></span><span style="--h:92%"></span><span style="--h:50%"></span><span style="--h:34%"></span><span style="--h:62%"></span><span style="--h:80%"></span><span style="--h:46%"></span><span style="--h:56%"></span><span style="--h:32%"></span></div>
               <input class="wave-seek" type="range" min="0" max="85" step="0.1" value="0" aria-label="Position dans l'extrait">
               <div class="voice-player">
-                <button type="button" class="play" aria-label="Écouter l'extrait généré">
+                <button type="button" class="play" aria-label="Écouter l'extrait généré : incipit de Voyage au bout de la nuit">
                   <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
                   <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>
                 </button>
                 <div class="voice-meta">
-                  <p class="voice-caption">Extrait généré par le modèle</p>
+                  <p class="voice-caption">Extrait généré · <cite>Voyage au bout de la nuit</cite></p>
                   <p class="voice-time"><span data-current>0:00</span> / <span data-duration>1:25</span></p>
                 </div>
               </div>
@@ -117,15 +117,22 @@
             </div>
           </div>
           <div class="feature-body">
-            <p class="feature-kicker">Intelligence artificielle · synthèse vocale</p>
+            <p class="feature-kicker">Deep learning · synthèse vocale</p>
             <h3>Text-to-speech Henri Guillemin</h3>
-            <p class="feature-lede">Un modèle de synthèse vocale qui restitue la voix et la diction d'Henri Guillemin, historien célèbre pour ses conférences filmées, à partir de n'importe quel texte. Écoutez un extrait généré par le modèle.</p>
+            <p class="feature-lede">Fine-tuning du modèle XTTS v2 sur plus de 10 heures de conférences d'Henri Guillemin, pour lui faire lire n'importe quel texte avec sa voix et sa diction. L'extrait audio est l'incipit de <cite>Voyage au bout de la nuit</cite>, entièrement généré par le modèle.</p>
+            <ol class="pipeline" aria-label="Chaîne de traitement">
+              <li><span>01</span>Archives audio<small>10 h+ de conférences</small></li>
+              <li><span>02</span>Séparation voix / bruit<small>isolement de la voix</small></li>
+              <li><span>03</span>Whisper<small>transcription horodatée</small></li>
+              <li><span>04</span>Fine-tuning XTTS v2<small>entraînement sur GPU</small></li>
+              <li><span>05</span>Inférence<small>texte → voix</small></li>
+            </ol>
             <ul class="feature-points">
-              <li><strong>Constitution du corpus&nbsp;:</strong> collecte d'archives audio de ses conférences, découpage, nettoyage et alignement avec les transcriptions.</li>
-              <li><strong>Entraînement du modèle&nbsp;:</strong> adaptation d'un modèle de synthèse vocale à une voix unique, au phrasé oratoire très reconnaissable.</li>
-              <li><strong>Évaluation et itérations&nbsp;:</strong> écoute comparative, ajustement des données et des paramètres pour gagner en naturel et en fidélité.</li>
+              <li><strong>Préparation des données&nbsp;:</strong> enregistrements anciens nettoyés par séparation de sources pour isoler la voix du bruit et de la salle, puis transcrits avec Whisper pour obtenir des paires audio / texte alignées.</li>
+              <li><strong>Entraînement&nbsp;:</strong> fine-tuning de XTTS v2 (Coqui) sur GPU, à partir du corpus constitué, pour capter le timbre et le phrasé oratoire de l'historien.</li>
+              <li><strong>Résultat&nbsp;:</strong> une voix capable de lire un texte littéraire long qu'il n'a jamais prononcé, comme l'ouverture du roman de Céline.</li>
             </ul>
-            <ul class="tags tags-dark"><li>Python</li><li>Deep learning</li><li>Synthèse vocale</li><li>Traitement audio</li><li>Données</li></ul>
+            <ul class="tags tags-dark"><li>Python</li><li>PyTorch</li><li>XTTS v2</li><li>Whisper</li><li>Traitement du signal</li><li>GPU</li></ul>
           </div>
         </article>
       </div>
