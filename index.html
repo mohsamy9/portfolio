@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,6 +8,7 @@
   <meta property="og:title" content="Samy Bengriche · Élève ingénieur EPITA">
   <meta property="og:description" content="Conseil, transformation et gestion de projet. Stage de fin d'études de 6 mois à partir de janvier 2027.">
   <meta property="og:type" content="website">
+  <meta name="theme-color" content="#faf8f4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -19,8 +20,13 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#top">Samy Bengriche</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
       <nav aria-label="Navigation principale">
-        <ul>
+        <ul id="nav-menu">
+          <li><a href="#realisations">Réalisations</a></li>
           <li><a href="#experiences">Expériences</a></li>
           <li><a href="#projets">Projets</a></li>
           <li><a href="#formation">Formation</a></li>
@@ -40,7 +46,8 @@
           <p class="lede">Élève ingénieur en dernière année à l'EPITA, je recherche un stage de fin d'études de 6 mois. J'ai accompagné le déploiement de l'IA générative chez Renault Group avec Wavestone, piloté un backlog produit chez un éditeur SaaS et cofondé un studio de production à Paris.</p>
           <div class="actions">
             <a class="btn btn-primary" href="#contact">Me contacter</a>
-            <a class="btn" href="https://www.linkedin.com/in/samy-bengriche-63324a268/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn" href="#realisations">Voir mes réalisations</a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/samy-bengriche-63324a268/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <figure class="hero-photo">
@@ -55,6 +62,63 @@
         <div><strong>89 %</strong><span>d'utilisateurs actifs à l'issue du déploiement</span></div>
         <div><strong>50+</strong><span>sessions de formation animées, en français et en anglais</span></div>
         <div><strong>3</strong><span>expériences en entreprise, du conseil à l'entrepreneuriat</span></div>
+      </div>
+    </section>
+
+
+    <section class="section section-dark" id="realisations">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">Projets personnels</p>
+          <h2>Réalisations à la une</h2>
+          <p class="section-intro">Deux projets conçus et menés de bout en bout, de l'idée à la mise en ligne.</p>
+        </header>
+
+        <article class="feature reveal">
+          <a class="feature-media" href="https://chkoba-online.vercel.app/" target="_blank" rel="noopener" aria-label="Ouvrir Chkoba en ligne">
+            <img src="img/projets/chkoba-game.webp" alt="Partie de Chkoba en cours : tapis vert, cartes sur la table et main du joueur" width="1280" height="800" loading="lazy" decoding="async">
+            <span class="feature-live"><span class="dot" aria-hidden="true"></span>En ligne</span>
+          </a>
+          <div class="feature-body">
+            <p class="feature-kicker">Jeu multijoueur en ligne · <span lang="ar" dir="rtl">الشكبة</span></p>
+            <h3>Chkoba en ligne</h3>
+            <p class="feature-lede">Le jeu de cartes tunisien, jouable entre amis depuis le navigateur&nbsp;: on crée une partie, on partage un numéro à cinq chiffres, et la partie commence.</p>
+            <ul class="feature-points">
+              <li><strong>Parties en 1 contre 1 ou 2 contre 2</strong>, en 11 ou 21 points, avec mode spectateur quand la table est complète.</li>
+              <li><strong>Moteur de règles complet&nbsp;:</strong> prises par valeur ou par somme, prise obligatoire, chkoba, et décompte de la manche (karta, dinari, haya, bermila).</li>
+              <li><strong>Dimension sociale&nbsp;:</strong> chat avec messages rapides et salon vocal intégré (LiveKit) pour jouer comme autour d'une vraie table.</li>
+              <li><strong>Architecture légère&nbsp;:</strong> front-end en JavaScript sans framework, API serverless sur Vercel pour la gestion des salles et la synchronisation des joueurs.</li>
+            </ul>
+            <ul class="tags tags-dark"><li>JavaScript</li><li>Serverless</li><li>Vercel</li><li>LiveKit</li><li>Temps réel</li><li>UX</li></ul>
+            <div class="feature-actions">
+              <a class="btn btn-gold" href="https://chkoba-online.vercel.app/" target="_blank" rel="noopener">Jouer une partie <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="feature feature-reverse reveal">
+          <div class="feature-media feature-voice" aria-hidden="true">
+            <div class="voice-card">
+              <p class="voice-name">Henri Guillemin</p>
+              <p class="voice-dates">1903 – 1992 · historien et conférencier</p>
+              <div class="wave">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <p class="voice-caption">texte → voix</p>
+            </div>
+          </div>
+          <div class="feature-body">
+            <p class="feature-kicker">Intelligence artificielle · synthèse vocale</p>
+            <h3>Text-to-speech Henri Guillemin</h3>
+            <p class="feature-lede">Un modèle de synthèse vocale qui restitue la voix et la diction d'Henri Guillemin, historien célèbre pour ses conférences filmées, à partir de n'importe quel texte.</p>
+            <ul class="feature-points">
+              <li><strong>Constitution du corpus&nbsp;:</strong> collecte d'archives audio de ses conférences, découpage, nettoyage et alignement avec les transcriptions.</li>
+              <li><strong>Entraînement du modèle&nbsp;:</strong> adaptation d'un modèle de synthèse vocale à une voix unique, au phrasé oratoire très reconnaissable.</li>
+              <li><strong>Évaluation et itérations&nbsp;:</strong> écoute comparative, ajustement des données et des paramètres pour gagner en naturel et en fidélité.</li>
+            </ul>
+            <ul class="tags tags-dark"><li>Python</li><li>Deep learning</li><li>Synthèse vocale</li><li>Traitement audio</li><li>Données</li></ul>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -125,20 +189,20 @@
     <section class="section section-alt" id="projets">
       <div class="wrap">
         <header class="section-head">
-          <p class="eyebrow">EPITA et projets personnels</p>
-          <h2>Projets</h2>
+          <p class="eyebrow">Projets d'école</p>
+          <h2>Projets EPITA</h2>
           <p class="section-intro">16 projets, souvent menés en équipe et souvent comme coordinateur&nbsp;: stratégie et transformation, mobilité, réseaux, systèmes et développement.</p>
         </header>
 
         <div class="filters" role="group" aria-label="Filtrer les projets">
-          <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">Tous</button>
-          <button type="button" class="filter" data-filter="pilotage" aria-pressed="false">Pilotage et stratégie</button>
-          <button type="button" class="filter" data-filter="systemes" aria-pressed="false">Systèmes et réseaux</button>
-          <button type="button" class="filter" data-filter="dev" aria-pressed="false">Développement</button>
+          <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">Tous <span class="count"></span></button>
+          <button type="button" class="filter" data-filter="pilotage" aria-pressed="false">Pilotage et stratégie <span class="count"></span></button>
+          <button type="button" class="filter" data-filter="systemes" aria-pressed="false">Systèmes et réseaux <span class="count"></span></button>
+          <button type="button" class="filter" data-filter="dev" aria-pressed="false">Développement <span class="count"></span></button>
         </div>
 
         <div class="projects">
-        <article class="project" data-cat="pilotage">
+        <article class="project reveal" data-cat="pilotage">
           <img src="img/projets/ero.webp" alt="" width="800" height="500" loading="lazy" decoding="async">
           <div class="project-body">
             <p class="project-cat">Pilotage et stratégie · Chef de projet</p>
@@ -151,7 +215,7 @@
             <ul class="tags"><li>Python</li><li>Graphes</li><li>Optimisation</li></ul>
           </div>
         </article>
-        <article class="project" data-cat="pilotage">
+        <article class="project reveal" data-cat="pilotage">
           <img src="img/projets/pms.webp" alt="" width="800" height="500" loading="lazy" decoding="async">
           <div class="project-body">
             <p class="project-cat">Pilotage et stratégie · Analyste</p>
@@ -164,7 +228,7 @@
             <ul class="tags"><li>Stratégie</li><li>Benchmark</li><li>Schéma directeur</li></ul>
           </div>
         </article>
-        <article class="project" data-cat="pilotage">
+        <article class="project reveal" data-cat="pilotage">
           <img src="img/projets/zoglu.webp" alt="" width="800" height="500" loading="lazy" decoding="async">
           <div class="project-body">
             <p class="project-cat">Pilotage et stratégie · Chef de projet</p>
@@ -177,7 +241,7 @@
             <ul class="tags"><li>Architecture réseau</li><li>Gestion de projet</li></ul>
           </div>
         </article>
-        <article class="project" data-cat="pilotage">
+        <article class="project reveal" data-cat="pilotage">
           <img src="img/projets/42sh.webp" alt="" width="800" height="500" loading="lazy" decoding="async">
           <div class="project-body">
             <p class="project-cat">Pilotage et stratégie · Coordinateur</p>
@@ -190,7 +254,7 @@
             <ul class="tags"><li>C</li><li>POSIX</li><li>Tests</li></ul>
           </div>
         </article>
-        <article class="project" data-cat="pilotage">
+        <article class="project reveal" data-cat="pilotage">
           <img src="img/projets/tiger.webp" alt="" width="800" height="500" loading="lazy" decoding="async">
           <div class="project-body">
             <p class="project-cat">Pilotage et stratégie · Chef de groupe</p>
@@ -203,7 +267,7 @@
             <ul class="tags"><li>C++</li><li>Flex</li><li>Bison</li><li>LLVM</li></ul>
           </div>
         </article>
-        <article class="project" data-cat="systemes">
+        <article class="project reveal" data-cat="systemes">
           <img src="img/projets/httpd.webp" alt="" width="800" height="500" loading="lazy" decoding="async">
           <div class="project-body">
             <p class="project-cat">Systèmes et réseaux · Développeur principal</p>
@@ -216,7 +280,7 @@
             <ul class="tags"><li>C</li><li>Sockets</li><li>Réseau</li></ul>
           </div>
         </article>
-        <article class="project" data-cat="systemes">
+        <article class="project reveal" data-cat="systemes">
           <img src="img/projets/malloc.webp" alt="" width="800" height="500" loading="lazy" decoding="async">
           <div class="project-body">
             <p class="project-cat">Systèmes et réseaux · Développeur</p>
@@ -229,7 +293,7 @@
             <ul class="tags"><li>C</li><li>Mémoire</li></ul>
           </div>
         </article>
-        <article class="project" data-cat="systemes">
+        <article class="project reveal" data-cat="systemes">
           <img src="img/projets/myfind.webp" alt="" width="800" height="500" loading="lazy" decoding="async">
           <div class="project-body">
             <p class="project-cat">Systèmes et réseaux · Développeur</p>
@@ -242,7 +306,7 @@
             <ul class="tags"><li>C</li><li>Unix</li></ul>
           </div>
         </article>
-        <article class="project" data-cat="systemes">
+        <article class="project reveal" data-cat="systemes">
           <img src="img/projets/printf.webp" alt="" width="800" height="500" loading="lazy" decoding="async">
           <div class="project-body">
             <p class="project-cat">Systèmes et réseaux · Développeur</p>
@@ -255,7 +319,7 @@
             <ul class="tags"><li>C</li><li>Fonctions variadiques</li></ul>
           </div>
         </article>
-        <article class="project" data-cat="dev">
+        <article class="project reveal" data-cat="dev">
           <img src="img/projets/ping.webp" alt="" width="800" height="500" loading="lazy" decoding="async">
           <div class="project-body">
             <p class="project-cat">Développement · Développeur full stack</p>
@@ -268,7 +332,7 @@
             <ul class="tags"><li>Java</li><li>JavaScript</li><li>HTML / CSS</li></ul>
           </div>
         </article>
-        <article class="project" data-cat="dev">
+        <article class="project reveal" data-cat="dev">
           <img src="img/projets/chess.webp" alt="" width="800" height="500" loading="lazy" decoding="async">
           <div class="project-body">
             <p class="project-cat">Développement · Développeur principal</p>
@@ -281,7 +345,7 @@
             <ul class="tags"><li>C++</li><li>Python</li></ul>
           </div>
         </article>
-        <article class="project" data-cat="dev">
+        <article class="project reveal" data-cat="dev">
           <img src="img/projets/jws.webp" alt="" width="800" height="500" loading="lazy" decoding="async">
           <div class="project-body">
             <p class="project-cat">Développement · Développeur back-end</p>
@@ -294,7 +358,7 @@
             <ul class="tags"><li>Java</li><li>API</li></ul>
           </div>
         </article>
-        <article class="project" data-cat="dev">
+        <article class="project reveal" data-cat="dev">
           <img src="img/projets/libbistro.webp" alt="" width="800" height="500" loading="lazy" decoding="async">
           <div class="project-body">
             <p class="project-cat">Développement · Développeur</p>
@@ -307,7 +371,7 @@
             <ul class="tags"><li>C++</li><li>Templates</li></ul>
           </div>
         </article>
-        <article class="project" data-cat="dev">
+        <article class="project reveal" data-cat="dev">
           <img src="img/projets/librubik.webp" alt="" width="800" height="500" loading="lazy" decoding="async">
           <div class="project-body">
             <p class="project-cat">Développement · Développeur</p>
@@ -320,7 +384,7 @@
             <ul class="tags"><li>C++</li></ul>
           </div>
         </article>
-        <article class="project" data-cat="dev">
+        <article class="project reveal" data-cat="dev">
           <img src="img/projets/vorace.webp" alt="" width="800" height="500" loading="lazy" decoding="async">
           <div class="project-body">
             <p class="project-cat">Développement · Développeur</p>
@@ -333,7 +397,7 @@
             <ul class="tags"><li>JavaScript</li><li>Web scraping</li></ul>
           </div>
         </article>
-        <article class="project" data-cat="dev">
+        <article class="project reveal" data-cat="dev">
           <img src="img/projets/bootcamps.webp" alt="" width="800" height="500" loading="lazy" decoding="async">
           <div class="project-body">
             <p class="project-cat">Développement · Participant</p>
@@ -346,6 +410,9 @@
             <ul class="tags"><li>JavaScript</li><li>SQL</li><li>Java</li><li>C / C++</li></ul>
           </div>
         </article>
+        </div>
+        <div class="more">
+          <button type="button" class="btn" id="more-projects" hidden>Afficher tous les projets</button>
         </div>
       </div>
     </section>
@@ -439,8 +506,8 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>© <span id="year">2026</span> Samy Bengriche</p>
-      <a href="#top">Haut de page</a>
+      <p>© <span id="year">2026</span> Samy Bengriche · Élève ingénieur EPITA</p>
+      <a href="#top">Haut de page <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
 

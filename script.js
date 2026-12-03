@@ -1,20 +1,124 @@
 (function () {
+  var root = document.documentElement;
+  root.classList.remove('no-js');
+  root.classList.add('js');
+
+  /* Menu mobile */
+  var header = document.querySelector('.site-header');
+  var toggle = document.querySelector('.nav-toggle');
+  function closeMenu() {
+    header.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      var open = !header.classList.contains('is-open');
+      header.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.querySelectorAll('.site-header nav a').forEach(function (a) {
+      a.addEventListener('click', closeMenu);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeMenu();
+    });
+  }
+
+  /* Ombre de l'en-tête au défilement */
+  function onScroll() { header.classList.toggle('is-scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* Filtre des projets + affichage progressif */
+  var LIMIT = 6;
   var buttons = document.querySelectorAll('.filter');
-  var projects = document.querySelectorAll('.project');
+  var projects = Array.prototype.slice.call(document.querySelectorAll('.project'));
+  var more = document.getElementById('more-projects');
+  var current = 'all';
+  var expanded = false;
+
+  buttons.forEach(function (b) {
+    var f = b.dataset.filter;
+    var n = f === 'all' ? projects.length : projects.filter(function (p) { return p.dataset.cat === f; }).length;
+    var c = b.querySelector('.count');
+    if (c) c.textContent = n;
+  });
+
+  function render() {
+    var shown = 0;
+    var matching = 0;
+    projects.forEach(function (p) {
+      var match = current === 'all' || p.dataset.cat === current;
+      if (match) matching++;
+      var visible = match && (expanded || current !== 'all' || shown < LIMIT);
+      if (visible) shown++;
+      p.hidden = !visible;
+      if (visible) p.classList.add('is-visible');
+    });
+    if (more) {
+      more.hidden = current !== 'all' || matching <= LIMIT;
+      more.textContent = expanded ? 'Afficher moins de projets' : 'Afficher les ' + matching + ' projets';
+      more.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    }
+  }
 
   buttons.forEach(function (button) {
     button.addEventListener('click', function () {
-      var filter = button.dataset.filter;
+      current = button.dataset.filter;
       buttons.forEach(function (b) {
         var active = b === button;
         b.classList.toggle('is-active', active);
         b.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
-      projects.forEach(function (p) {
-        p.hidden = filter !== 'all' && p.dataset.cat !== filter;
-      });
+      render();
     });
   });
+
+  if (more) {
+    more.addEventListener('click', function () {
+      var wasExpanded = expanded;
+      expanded = !expanded;
+      render();
+      if (wasExpanded) document.getElementById('projets').scrollIntoView();
+    });
+  }
+  render();
+
+  /* Apparition au défilement */
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('is-visible'); });
+  }
+
+  /* Lien actif dans la navigation */
+  var links = {};
+  document.querySelectorAll('.site-header nav a[href^="#"]').forEach(function (a) {
+    links[a.getAttribute('href').slice(1)] = a;
+  });
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var a = links[e.target.id];
+        if (!a || !e.isIntersecting) return;
+        Object.keys(links).forEach(function (k) { links[k].classList.remove('is-current'); });
+        a.classList.add('is-current');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(links).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) spy.observe(el);
+    });
+  }
 
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
